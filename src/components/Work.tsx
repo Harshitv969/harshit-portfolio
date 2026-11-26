@@ -7,7 +7,7 @@ import { useGSAP } from "@gsap/react";
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 const Work = () => {
   return (
-    <div className="work-section w-full py-20" id="work">
+    <div className="work-section py-20" id="work">
       <div className="w-full">
         <h2 className="text-5xl md:text-7xl font-bold mb-12">
           My <span className="text-purple-400">Work</span>

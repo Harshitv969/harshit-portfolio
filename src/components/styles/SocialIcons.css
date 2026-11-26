@@ -86,10 +86,15 @@ div.resume-button span {
   width: 100%;
   z-index: 99999;
 }
-@media only screen and (min-width: 900px) {
+/* Floating icons only where the side margin can fit them; below this they
+   overlapped section content (same links are in the Contact section). */
+@media only screen and (min-width: 1200px) {
   .social-icons {
     display: flex;
     gap: 20px;
+    /* Pin to the viewport's left edge (not the content edge) so the column
+       sits in the side margin; 100% = .icons-section width. */
+    left: calc(12px - (100vw - 100%) / 2);
   }
   .social-icons a {
     font-size: 28px;

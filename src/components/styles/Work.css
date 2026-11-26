@@ -7,6 +7,9 @@
   color: var(--accentColor);
 }
 .work-section {
+  width: var(--cWidth);
+  max-width: var(--cMaxWidth);
+  margin: 0 auto;
   transition: 0s;
   height: auto;
   min-height: 100vh;
@@ -38,6 +41,13 @@
   flex-shrink: 0;
   gap: 50px;
   justify-content: start;
+}
+/* Grid cards: let the grid size them (the fixed widths above are for the
+   old horizontal-scroll layout and pushed cards off-screen on tablets). */
+.work-section .grid > .work-box {
+  width: auto;
+  min-width: 0;
+  padding: 32px;
 }
 .work-flex .work-box:nth-child(even) {
   flex-direction: column-reverse;

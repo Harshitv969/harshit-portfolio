@@ -6,6 +6,12 @@
       "runtimeExecutable": "npm",
       "runtimeArgs": ["--prefix", "/Users/harshitverma/Desktop/harshit-portfolio", "run", "dev"],
       "port": 5173
+    },
+    {
+      "name": "portfolio-build-preview",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "/Users/harshitverma/Desktop/harshit-portfolio", "run", "preview", "--", "--port", "4173"],
+      "port": 4173
     }
   ]
 }

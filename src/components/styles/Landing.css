@@ -241,13 +241,16 @@ h2.landing-info-h2 {
   content: "";
   position: absolute;
   width: 100%;
-  height: 120%;
+  height: 100%;
   z-index: 3;
+  /* Soft fade at the bottom only; the old 40% solid stop hid the lower
+     part of the letters. */
   background-image: linear-gradient(
     0deg,
-    var(--backgroundColor) 40%,
-    rgba(0, 0, 0, 0) 110%
+    var(--backgroundColor) 0%,
+    rgba(0, 0, 0, 0) 45%
   );
+  pointer-events: none;
   top: 0;
   left: 0;
 }
@@ -304,12 +307,18 @@ h2.landing-info-h2 {
     bottom: 0;
     z-index: 5;
     position: fixed;
-    width: 48%;
+    /* Full width so the character renders centred between the intro (left)
+       and info (right) columns; the scroll timeline then slides it left. */
+    width: 100%;
     left: 0;
     transform: none;
   }
   h2.landing-info-h2 {
-    width: 120%;
+    width: auto;
+    white-space: nowrap;
+    /* Scale with the viewport so "PYTHON AI/ML" fits the right column. */
+    font-size: clamp(38px, 3.9vw, 75px);
+    line-height: 1.15;
   }
   .character-model::after,
   .character-model::before {
@@ -328,26 +337,11 @@ h2.landing-info-h2 {
     z-index: inherit;
     text-align: left;
     transform: translate(0%, -50%);
-    right: auto;
-    left: 66%;
+    right: 0;
+    left: 64%;
   }
-}
-@media screen and (min-width: 1200px) {
   .landing-intro {
-    top: 50%;
-    left: auto;
-    right: 70%;
-    transform: translate(0%, -50%);
-  }
-
-  .landing-info {
-    bottom: auto;
-    top: 51%;
-    z-index: inherit;
-    text-align: left;
-    transform: translate(0%, -50%);
-    right: auto;
-    left: 70%;
+    right: 64%;
   }
 }
 @media screen and (min-width: 1600px) {
@@ -360,12 +354,5 @@ h2.landing-info-h2 {
   }
   .landing-info h3 {
     font-size: 35px;
-  }
-  .landing-info h2 {
-    font-size: 65px;
-    line-height: 62px;
-  }
-  h2.landing-info-h2 {
-    font-size: 75px;
   }
 }
